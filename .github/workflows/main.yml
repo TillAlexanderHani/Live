@@ -1,4 +1,4 @@
-name: Automated Podcast Pipeline
+name: Main Automation
 on:
   schedule:
     # Run every 2 hours during business hours (9 AM to 9 PM UTC)
