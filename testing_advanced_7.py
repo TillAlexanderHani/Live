@@ -175,7 +175,7 @@ class PodcastProcessor:
         """Generate unique hash for episode"""
         return hashlib.md5(f"{url}_{title}".encode()).hexdigest()[:12]
 
-    def is_recent_episode(self, published_date, max_days=5):
+    def is_recent_episode(self, published_date, max_days=10):
         """Check if episode is recent (changed to 5 days max)"""
         try:
             import dateutil.parser
