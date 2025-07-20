@@ -1,0 +1,76 @@
+# .github/workflows/podcast-pipeline.yml
+name: Automated Podcast Pipeline
+on:
+  schedule:
+    # Run every 2 hours during business hours (9 AM to 9 PM UTC)
+    - cron: '0 9-21/2 * * *'
+    # Run every 6 hours during night hours  
+    - cron: '0 3,15 * * *'
+  
+  workflow_dispatch:  # Allow manual trigger
+  
+  push:
+    branches: [ main ]
+    paths: 
+      - 'podcast_pipeline.py'
+      - '.github/workflows/podcast-pipeline.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  process-podcasts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+        
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ffmpeg
+        
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        # Fix NumPy compatibility issue with Whisper
+        pip install "numpy<2.0"
+        pip install -r requirements.txt
+        
+    - name: Create directories
+      run: |
+        mkdir -p downloads transcripts
+        
+    - name: Run podcast pipeline
+      env:
+        MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+        EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+      run: |
+        python podcast_pipeline.py
+        
+    - name: Upload artifacts (transcripts)
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: transcripts-${{ github.run_number }}
+        path: transcripts/
+        retention-days: 30
+        
+    - name: Commit processed episodes log
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add processed.json
+        git diff --staged --quiet || git commit -m "Update processed episodes [skip ci]"
+        git push origin main
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
