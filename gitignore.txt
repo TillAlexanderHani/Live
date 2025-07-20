@@ -3,4 +3,4 @@
 downloads/
 transcripts/
 processed.json
-.env
+

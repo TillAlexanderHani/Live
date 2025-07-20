@@ -30,26 +30,42 @@ load_dotenv()
 # Configuration
 RSS_FEEDS = {
 
-    "Goldman Sachs The Markets": "https://feeds.megaphone.fm/GLD9322922848",
-    "At Any Rate Podcast": "https://feed.podbean.com/atanyrate/feed.xml",
-    "NatWest Currency Exchange": "https://feeds.buzzsprout.com/2109661.rss", 
-    "HSBC Global Viewpoint": "https://feeds.acast.com/public/shows/hsbc-global-viewpoint-banking-and-markets",
-    "Thoughts on the Market": "https://rss.art19.com/thoughts-on-the-market",
-    "Global Data Pod": "https://feed.podbean.com/globaldatapod/feed.xml",
-    "Goldman Sachs Exchanges": "https://feeds.megaphone.fm/GLD9218176758",
-    "UBS On-Air Market Moves": "https://secure.ubs.com/us/en/wealth-management/misc/researchpodcast/_jcr_content/mainpar/toplevelgrid/col1/responsivepodcast_28.itunes.xml",
-    "UBS On-Air In the Now": "https://www.ubs.com/us/en/wealth-management/insights/podcasts/_jcr_content/root/contentarea/mainpar/toplevelgrid_1112494256/col_1/tabteaser/tabteasersplit_1791896752/innergrid_208717120/col_1/responsivepodcast_co.rss20.xml?campID=RSS",
-    "CNBC - The Exchange": "https://feeds.simplecast.com/tc4zxWgX",
-    "BlackRock - The Bid": "https://rss.art19.com/the-bid",
-    "Invest Like the Best": "https://feeds.libsyn.com/85372/rss",
+ #   "Goldman Sachs The Markets": "https://feeds.megaphone.fm/GLD9322922848",
+ #   "At Any Rate Podcast": "https://feed.podbean.com/atanyrate/feed.xml",
+ #   "NatWest Currency Exchange": "https://feeds.buzzsprout.com/2109661.rss", 
+ #   "HSBC Global Viewpoint": "https://feeds.acast.com/public/shows/hsbc-global-viewpoint-banking-and-markets",
+ #   "Thoughts on the Market": "https://rss.art19.com/thoughts-on-the-market",
+ #   "Global Data Pod": "https://feed.podbean.com/globaldatapod/feed.xml",
+ #   "Goldman Sachs Exchanges": "https://feeds.megaphone.fm/GLD9218176758",
+ #   "UBS On-Air Market Moves": "https://secure.ubs.com/us/en/wealth-management/misc/researchpodcast/_jcr_content/mainpar/toplevelgrid/col1/responsivepodcast_28.itunes.xml",
+ #   "UBS On-Air In the Now": "https://www.ubs.com/us/en/wealth-management/insights/podcasts/_jcr_content/root/contentarea/mainpar/toplevelgrid_1112494256/col_1/tabteaser/tabteasersplit_1791896752/innergrid_208717120/col_1/responsivepodcast_co.rss20.xml?campID=RSS",
+ #   "CNBC - The Exchange": "https://feeds.simplecast.com/tc4zxWgX",
+ #   "BlackRock - The Bid": "https://rss.art19.com/the-bid",
+ #   "Invest Like the Best": "https://feeds.libsyn.com/85372/rss",
     
-    "The Emerging Markets Equities Podcast (Aberdeen)": "https://feeds.buzzsprout.com/1632829.rss",
-    "Latin America Today (WLRN)": "https://www.wlrn.org/podcast/latin-america-report/rss.xml",
-    "Macro Bytes (LATAM Focus)": "https://feeds.buzzsprout.com/1572577.rss",
-    "LATAM Stocks Podcast": "https://latamstocks.buzzsprout.com/rss.xml",
-    "Latin America in Focus (AS/COA)": "https://feeds.buzzsprout.com/2360149.rss",
-    "The LatinNews Podcast": "https://feeds.buzzsprout.com/2374942.rss",
-    "AQ Podcast – Americas Quarterly": "https://americasquarterly.org/podcast-feed/",
+ # LATAM Test 
+ #  "The Emerging Markets Equities Podcast (Aberdeen)": "https://feeds.buzzsprout.com/1632829.rss",
+ #  "Latin America Today (WLRN)": "https://www.wlrn.org/podcast/latin-america-report/rss.xml",
+ # "Macro Bytes (LATAM Focus)": "https://feeds.buzzsprout.com/1572577.rss",
+ #   "MoneyChisme - Latino Financial Education": "https://feeds.buzzsprout.com/2042300.rss",   
+ #  "Radio Ambulante": "https://feeds.feedburner.com/radioambulante",
+ # "Horizontes de Latinoamérica (S&P Global)": "https://feeds.buzzsprout.com/2374938.rss",
+ ##  "Hablemos de finanzas (Los de las Finanzas)": "https://podnews.net/rss/itqb3m",
+  # "The GlobalCapital Podcast": "https://feeds.buzzsprout.com/1811593.rss",  # macro/région 
+  #  "Latino Financial Education (MoneyChisme)": "https://feeds.buzzsprout.com/2042300.rss",  
+   # "Standard Chartered Macro Bytes": "https://feeds.buzzsprout.com/1572577.rss",
+   # "PGIM Fixed Income": "https://feeds.buzzsprout.com/1943383.rss",
+  #  "Eurizon Podcast": "https://feeds.buzzsprout.com/2032072.rss",
+ 
+  # "Citi GPS: Global Perspectives & Solutions": "https://feeds.buzzsprout.com/2019492.rss",
+  #  "Barings Streaming Income": "https://feeds.buzzsprout.com/796658.rss",
+  #  "PGIM Fixed Income Podcast": "https://feeds.buzzsprout.com/1943383.rss",
+  #  "Financial Times Behind the Money (Macro)": "https://rss.acast.com/behindthemoney",
+
+#  "INSEAD Emerging Markets Podcast": "https://feeds.buzzsprout.com/1833434.rss",
+ # "Asia Climate Finance Podcast": "https://feeds.buzzsprout.com/1951932.rss",
+ 
+
 }
 
 DOWNLOAD_DIR = "downloads"
@@ -84,7 +100,7 @@ class PodcastProcessor:
                 return data
                 
             # Clean old entries (30+ days)
-            cutoff = datetime.now() - timedelta(days=30)
+            cutoff = datetime.now() - timedelta(days=7)
             return [k for k, v in data.items() 
                    if datetime.fromisoformat(v.get('processed', '1900-01-01')) > cutoff]
         except Exception as e:
@@ -111,7 +127,7 @@ class PodcastProcessor:
         """Generate unique hash for episode"""
         return hashlib.md5(f"{url}_{title}".encode()).hexdigest()[:12]
 
-    def is_recent_episode(self, published_date, max_days=30):
+    def is_recent_episode(self, published_date, max_days=7):
         """Check if episode is recent"""
         try:
             import dateutil.parser
