@@ -12,7 +12,7 @@ on:
   push:
     branches: [ main ]
     paths: 
-      - 'podcast_pipeline.py'
+      - 'testing_advanced_6.py'
       - '.github/workflows/podcast-pipeline.yml'
 
 permissions:
