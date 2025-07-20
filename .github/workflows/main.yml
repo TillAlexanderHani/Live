@@ -13,10 +13,8 @@ on:
     paths: 
       - 'testing_advanced_6.py'
       - '.github/workflows/main.yml'
-
 permissions:
   contents: write
-
 jobs:
   process-podcasts:
     runs-on: ubuntu-latest
@@ -50,6 +48,20 @@ jobs:
     - name: Create directories
       run: |
         mkdir -p downloads transcripts
+    
+    # Debug step - Check if secrets are available
+    - name: Debug environment variables
+      run: |
+        echo "Checking environment variables..."
+        if [ -z "$MISTRAL_API_KEY" ]; then echo "❌ MISTRAL_API_KEY is missing"; else echo "✅ MISTRAL_API_KEY is set"; fi
+        if [ -z "$EMAIL_FROM" ]; then echo "❌ EMAIL_FROM is missing"; else echo "✅ EMAIL_FROM is set"; fi
+        if [ -z "$EMAIL_TO" ]; then echo "❌ EMAIL_TO is missing"; else echo "✅ EMAIL_TO is set"; fi
+        if [ -z "$EMAIL_PASSWORD" ]; then echo "❌ EMAIL_PASSWORD is missing"; else echo "✅ EMAIL_PASSWORD is set"; fi
+      env:
+        MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+        EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
         
     - name: Run podcast pipeline
       env:
