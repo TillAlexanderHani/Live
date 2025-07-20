@@ -44,10 +44,24 @@ RSS_FEEDS = {
     "The Emerging Markets Equities Podcast (Aberdeen)": "https://feeds.buzzsprout.com/1632829.rss",
     "Latin America Today (WLRN)": "https://www.wlrn.org/podcast/latin-america-report/rss.xml",
     "Macro Bytes (LATAM Focus)": "https://feeds.buzzsprout.com/1572577.rss",
+    "MoneyChisme - Latino Financial Education": "https://feeds.buzzsprout.com/2042300.rss",
+    "Radio Ambulante": "https://feeds.feedburner.com/radioambulante",
+    "Horizontes de Latinoamérica (S&P Global)": "https://feeds.buzzsprout.com/2374938.rss",
+    "Hablemos de finanzas (Los de las Finanzas)": "https://podnews.net/rss/itqb3m",
+    "The GlobalCapital Podcast": "https://feeds.buzzsprout.com/1811593.rss",
+    "Standard Chartered Macro Bytes": "https://feeds.buzzsprout.com/1572577.rss",
+    "PGIM Fixed Income": "https://feeds.buzzsprout.com/1943383.rss",
+    "Eurizon Podcast": "https://feeds.buzzsprout.com/2032072.rss",
+    "Citi GPS: Global Perspectives & Solutions": "https://feeds.buzzsprout.com/2019492.rss",
+    "Barings Streaming Income": "https://feeds.buzzsprout.com/796658.rss",
+    "PGIM Fixed Income Podcast": "https://feeds.buzzsprout.com/1943383.rss",
+    "Financial Times Behind the Money (Macro)": "https://rss.acast.com/behindthemoney",
+    "INSEAD Emerging Markets Podcast": "https://feeds.buzzsprout.com/1833434.rss",
+    "Asia Climate Finance Podcast": "https://feeds.buzzsprout.com/1951932.rss",
     "LATAM Stocks Podcast": "https://latamstocks.buzzsprout.com/rss.xml",
     "Latin America in Focus (AS/COA)": "https://feeds.buzzsprout.com/2360149.rss",
     "The LatinNews Podcast": "https://feeds.buzzsprout.com/2374942.rss",
-    "AQ Podcast – Americas Quarterly": "https://americasquarterly.org/podcast-feed/",
+    "AQ Podcast – Americas Quarterly": "https://americasquarterly.org/podcast-feed/"
 }
 
 DOWNLOAD_DIR = "downloads"
