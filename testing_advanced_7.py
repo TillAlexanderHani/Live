@@ -38,7 +38,7 @@ RSS_FEEDS = {
     "Goldman Sachs Exchanges": "https://feeds.megaphone.fm/GLD9218176758",
     "UBS On-Air Market Moves": "https://secure.ubs.com/us/en/wealth-management/misc/researchpodcast/_jcr_content/mainpar/toplevelgrid/col1/responsivepodcast_28.itunes.xml",
     "UBS On-Air In the Now": "https://www.ubs.com/us/en/wealth-management/insights/podcasts/_jcr_content/root/contentarea/mainpar/toplevelgrid_1112494256/col_1/tabteaser/tabteasersplit_1791896752/innergrid_208717120/col_1/responsivepodcast_co.rss20.xml?campID=RSS",
-    "CNBC - The Exchange": "https://feeds.simplecast.com/tc4zxWgX",
+ #  "CNBC - The Exchange": "https://feeds.simplecast.com/tc4zxWgX",
     "BlackRock - The Bid": "https://rss.art19.com/the-bid",
     "Invest Like the Best": "https://feeds.libsyn.com/85372/rss",
     "The Emerging Markets Equities Podcast (Aberdeen)": "https://feeds.buzzsprout.com/1632829.rss",
