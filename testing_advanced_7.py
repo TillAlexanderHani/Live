@@ -710,8 +710,8 @@ This podcast covers market developments and investment insights with professiona
                 published = entry.get('published', 'Unknown')
                 
                 # Skip if not recent (now 5 days max)
-                if not self.is_recent_episode(published, max_days=2):
-                    logger.info(f"Skipping old episode (>5 days): {title}")
+                if not self.is_recent_episode(published, max_days=10):
+                    logger.info(f"Skipping old episode (>10 days): {title}")
                     continue
                 
                 # Find audio URL
@@ -747,7 +747,7 @@ This podcast covers market developments and investment insights with professiona
     def run(self):
         """Main execution method"""
         logger.info("🚀 Starting automated financial podcast pipeline...")
-        logger.info(f"📅 Processing episodes from last 5 days only")
+        logger.info(f"📅 Processing episodes from last 10 days only")
         logger.info(f"📧 Email duplicate prevention: {len(self.emailed)} episodes already emailed")
         
         start_time = datetime.now()
