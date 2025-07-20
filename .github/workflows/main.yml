@@ -1,4 +1,4 @@
-# .github/workflows/podcast-pipeline.yml
+# .github/workflows/main.yml
 name: Automated Podcast Pipeline
 on:
   schedule:
@@ -13,7 +13,7 @@ on:
     branches: [ main ]
     paths: 
       - 'testing_advanced_6.py'
-      - '.github/workflows/podcast-pipeline.yml'
+      - '.github/workflows/main.yml'
 
 permissions:
   contents: write
@@ -55,7 +55,7 @@ jobs:
         EMAIL_TO: ${{ secrets.EMAIL_TO }}
         EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
       run: |
-        python podcast_pipeline.py
+        python testing_advanced_6.py
         
     - name: Upload artifacts (transcripts)
       uses: actions/upload-artifact@v4
