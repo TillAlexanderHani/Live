@@ -11,7 +11,7 @@ on:
   push:
     branches: [ main ]
     paths: 
-      - 'testing_advanced_10.py'
+      - 'fixed_working_code_1.py'
       - '.github/workflows/main.yml'
 permissions:
   contents: write
@@ -70,7 +70,7 @@ jobs:
         EMAIL_TO: ${{ secrets.EMAIL_TO }}
         EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
       run: |
-        python testing_advanced_10.py
+        python fixed_working_code_1.py
         
     - name: Upload artifacts (transcripts)
       uses: actions/upload-artifact@v4
